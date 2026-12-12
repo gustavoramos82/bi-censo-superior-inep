@@ -1,0 +1,47 @@
+version: 2
+
+models:
+  - name: dim_ies
+    columns:
+      - name: co_ies
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_curso
+    columns:
+      - name: co_curso
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_localidade
+    columns:
+      - name: co_municipio
+        data_tests:
+          - unique
+          - not_null
+
+  - name: fato_cursos
+    columns:
+      - name: co_ies
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_ies')
+                field: co_ies
+      - name: co_curso
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_curso')
+                field: co_curso
+      - name: co_municipio
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_localidade')
+                field: co_municipio

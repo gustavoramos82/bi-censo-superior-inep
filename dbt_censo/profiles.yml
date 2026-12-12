@@ -1,0 +1,7 @@
+dbt_censo:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: '../warehouse/censo_superior.duckdb'
+      threads: 4

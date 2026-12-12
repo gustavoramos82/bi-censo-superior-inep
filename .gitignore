@@ -1,0 +1,23 @@
+# Ambientes e cache Python
+.venv/
+__pycache__/
+*.py[cod]
+
+# Dados brutos e intermediários pesados (gerados localmente pelo pipeline)
+data/raw/*
+!data/raw/.gitkeep
+data/bronze/*
+!data/bronze/.gitkeep
+data/gold/*
+!data/gold/.gitkeep
+
+# Warehouse DuckDB e artefactos dbt
+warehouse/*.duckdb
+warehouse/*.duckdb.wal
+dbt_censo/target/
+dbt_censo/dbt_packages/
+dbt_censo/logs/
+
+# Sistema
+.DS_Store
+Thumbs.db
